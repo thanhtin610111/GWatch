@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/style.css">
+    <script src="~/Scripts/tinymce/tinymce.min.js"></script>
+    <script src="~/Scripts/tinymce/jquery.tinymce.min.js"></script>
+    <script>tinymce.init({ selector: 'textarea' });</script>
+</head>
+<body>
+    <div class="container-scroller">
+        <!-- partial:partials/_navbar.html -->
+        <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+            <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+                <a class="navbar-brand brand-logo" href="index.html"><h2>G-Watch</h2></a>
+
+            </div>
+            <div class="navbar-menu-wrapper d-flex align-items-stretch">
+                <div class="search-field ml-4 d-none d-md-block">
+                    <form class="d-flex align-items-stretch h-100" action="#">
+                        <div class="input-group">
+                            <input type="text" class="form-control bg-transparent border-0" placeholder="Search">
+                            <div class="input-group-btn">
+                                <button type="button" class="btn bg-transparent dropdown-toggle px-0" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="mdi mdi-earth"></i>
+                                </button>
+                                <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" href="#">Today</a>
+                                    <a class="dropdown-item" href="#">This week</a>
+                                    <a class="dropdown-item" href="#">This month</a>
+                                    <div role="separator" class="dropdown-divider"></div>
+                                    <a class="dropdown-item" href="#">Month and older</a>
+                                </div>
+                            </div>
+                            <div class="input-group-addon bg-transparent border-0 search-button">
+                                <button type="submit" class="btn btn-sm bg-transparent px-0">
+                                    <i class="mdi mdi-magnify"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+                    <span class="mdi mdi-menu"></span>
+                </button>
+            </div>
+        </nav>
+        <!-- partial -->
+        <div class="container-fluid page-body-wrapper">
+            <div class="row row-offcanvas row-offcanvas-right">
+                <!-- partial:partials/_sidebar.html -->
+                <nav class="sidebar sidebar-offcanvas" id="sidebar">
+                    <ul class="nav">
+                        <li class="nav-item">
+                            <span class="menu-title">@Html.ActionLink("Trang chủ", "Index", "Admin")</span>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link">
+                                @Html.ActionLink("Quản lý đồng hồ ", "Dongho", "Admin", new {@class = "menu-title" })
+                                <i class="mdi mdi-contacts menu-icon"></i>
+                             </div>
+                        </li>
+                        <li class="nav-item">
+                            <div class="nav-link">
+                                @Html.ActionLink("Quản lý nhãn hàng ", "Nhanhang", "Admin", new { @class = "menu-title" })
+                                <i class="mdi mdi-contacts menu-icon"></i>
+                            </div>
+                        </li>
+   
+                    </ul>
+                </nav>
+                <div class="content-wrapper">
+                    <div>
+                        @RenderBody()
+                    </div>
+                </div>
+                <footer class="footer">
+                    
+                </footer>
+                <!-- partial -->
+            </div>
+            <!-- row-offcanvas ends -->
+        </div>
+        <!-- page-body-wrapper ends -->
+    </div>
+</body>
+
+
+
+</html>

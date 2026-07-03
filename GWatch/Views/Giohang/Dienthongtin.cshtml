@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "Dienthongtin";
+    Layout = "~/Views/Shared/LayoutGioHang.cshtml";
+}
+    @using (Html.BeginForm())
+    {
+        <div class="row px-xl-5" style="margin-left:500px">
+            <div class="col-lg-8">
+                <h2>Thông Tin Cá Nhân</h2>
+                <div class="col-md-8 form-group">
+                    <label>Họ Tên</label>
+                    <input class="form-control" name="HoTen" type="text" placeholder="Nhập họ tên ...">
+                    <b style="color: red">@ViewData["Loi8"]</b>
+                </div>
+                <div class="col-md-8 form-group">
+                    <label>Địa Chỉ</label>
+                    <input class="form-control" name="DiaChi" type="text" placeholder="Nhập địa chỉ ... ">
+                    <b style="color: red">@ViewData["Loi9"]</b>
+                </div>
+                <div class="col-md-8 form-group">
+                    <label>Số Điện Thoại</label>
+                    <input class="form-control" name="SDT" type="text" placeholder="Nhập SĐT...">
+                    <b style="color: red">@ViewData["Loi10"]</b>
+                </div>
+                <div class="col-md-8 form-group">
+                    <button type="submit" class = "btn btn-block btn-primary my-3 py-3">
+                        @Html.ActionLink("Tiếp Tục", "Dathang2", "Giohang", new { style = "color:black;size:30px" })
+                    </button>
+                </div>
+            </div>
+            </div>
+    
+
+    }

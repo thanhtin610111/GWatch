@@ -1,0 +1,91 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- Favicon-->
+    <link rel="shortcut icon" href="img/fav.png">
+    <!-- Author Meta -->
+    <meta name="author" content="CodePixar">
+    <!-- Meta Description -->
+    <meta name="description" content="">
+    <!-- Meta Keyword -->
+    <meta name="keywords" content="">
+    <!-- meta character set -->
+    <meta charset="UTF-8">
+    <!-- Site Title -->
+    <meta name="viewport" content="width=device-width" />
+    <title>login</title>
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/linearicons.css">
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/owl.carousel.css">
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/themify-icons.css">
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/font-awesome.min.css">
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/nice-select.css">
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/nouislider.min.css">
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/bootstrap.css">
+    <link rel="stylesheet" href="~/Content/everythingaboutadmin/loginAdmin/main.css">
+</head>
+<body>
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        <section class="login_box_area section_gap">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="login_box_img">
+                            <img class="img-fluid" src="~/images/loginbackground.jpg" alt="">
+                            <div class="hover">
+                                <h3 style=" color: #FFFFFF;">Welcome back,Boss</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="login_form_inner">
+                            <h3>Log in to enter</h3>
+                            <form class="row login_form" action="contact_process.php" method="post" id="contactForm" novalidate="novalidate">
+                                <div class="col-md-12 form-group">
+                                    <input type="text" class="form-control" id="name" name="username" placeholder="Username" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Username'">
+                                    <b style="color: #c3c2c9">@ViewData["Loi6"]</b>
+                                </div>
+                                <div class="col-md-12 form-group">
+                                    <input type="password" class="form-control" id="name" name="password" placeholder="Password" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Password'">
+                                    <b style="color: #c3c2c9">@ViewData["Loi7"]</b>
+                                </div>
+                                <div class="col-md-12 form-group">
+                                    <div class="creat_account">
+                                        <input type="checkbox" id="f-option2" name="selector">
+                                        <label for="f-option2">Keep me logged in</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 form-group">
+                                    <button type="submit" value="submit" class="primary-btn">Log In</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+    <script src="~/Content/everythingaboutadminjs/vendor/jquery-2.2.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js" integrity="sha384-b/U6ypiBEHpOf/4+1nzFpr53nxSS+GLCkfwBdFNTxtclqqenISfwAzpKaMNFNmj4"
+            crossorigin="anonymous"></script>
+    <script src="~/Content/everythingaboutadminjs/vendor/bootstrap.min.js"></script>
+    <script src="~/Content/everythingaboutadminjs/jquery.ajaxchimp.min.js"></script>
+    <script src="~/Content/everythingaboutadminjs/jquery.nice-select.min.js"></script>
+    <script src="~/Content/everythingaboutadminjs/jquery.sticky.js"></script>
+    <script src="~/Content/everythingaboutadminjs/nouislider.min.js"></script>
+    <script src="~/Content/everythingaboutadminjs/jquery.magnific-popup.min.js"></script>
+    <script src="~/Content/everythingaboutadminjs/owl.carousel.min.js"></script>
+    <!--gmaps Js-->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCjCGmQ0Uq4exrzdcL6rvxywDDOvfAu6eE"></script>
+    <script src="~/Content/everythingaboutadminjs/gmaps.min.js"></script>
+    <script src="~/Content/everythingaboutadminjs/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+﻿
+@{
+    ViewBag.Title = "Dangky";
+    Layout = "~/Views/Shared/_Layout_Login&Sign_in.cshtml";
+}
+
+@using (Html.BeginForm())
+{
+    @Html.ValidationSummary(true)
+    <div class="main-sign-and-login">
+        <div class="main-sign-and-login">
+            <section class="sign">
+                <header>Đăng kí</header>
+                <form action="#" class="form">
+                    <div class="input-box">
+                        <label class="lbl">Họ và tên</label>
+                        <input type="text" class="txt" name="HotenKH" style="background-color: #1f2029; color: #c3c2c9;"  planceholder="" />
+                        <b style="color:#c3c2c9">@ViewData["Loi1"]</b>
+                    </div>
+
+                    <div class="input-box">
+                        <label class="lbl">Gmail</label>
+                        <input type="text" class="txt" name="Email" style="background-color: #1f2029; color: #c3c2c9;"  planceholder="" />
+                        <b style="color: #c3c2c9">@ViewData["Loi2"]</b>
+                    </div>
+                    <div class="column">
+                        <div class="input-box">
+                            <label class="lbl">Số điện thoại</label>
+                            <input type="text" class="txt" name="Dienthoai" style="background-color: #1f2029; color: #c3c2c9;" planceholder="" />
+                            <b style="color: #c3c2c9">@ViewData["Loi3"]</b>
+                        </div>
+                        <div class="input-box">
+                            <label class="lbl">Ngày sinh</label>
+                            <input type="date" class="txt" name="Ngaysinh" style="background-color: #1f2029; color: #c3c2c9;"  planceholder="" />
+                            <b style="color: #c3c2c9">@ViewData["Loi4"]</b>
+                        </div>
+                        <div class="input-box">
+                            <label class="lbl">Địa chỉ</label>
+                            <input type="text" class="txt" name="Diachi" style="background-color: #1f2029; color: #c3c2c9;"  planceholder="" />
+                            <b style="color: #c3c2c9">@ViewData["Loi5"]</b>
+                        </div>
+                    </div>
+
+
+                    <div class="input-box">
+                        <label class="lbl">Tên Đăng nhập</label>
+                        <input type="text" class="txt" name="TenDN" style="background-color: #1f2029; color: #c3c2c9"  planceholder="" />
+                        <b style="color: #c3c2c9">@ViewData["Loi6"]</b>
+                    </div>
+                    <div class="input-box">
+                        <label class="lbl">Mật khẩu</label>
+                        <input  class="txt" name="Matkhau" style="background-color: #1f2029; color: #c3c2c9" type="password" planceholder="" />
+                        <b style="color: #c3c2c9">@ViewData["Loi7"]</b>
+                    </div>
+                    <div class="input-box">
+                        <label class="lbl">Nhập lại mật khẩu</label>
+                        <input class="txt" name="Matkhaunhaplai" style="background-color: #1f2029; color: #c3c2c9;" type="password" planceholder="" />
+                        <b style="color: #c3c2c9">@ViewData["Loi8"]</b>
+                    </div>
+                    <button class="btnxn">Xác nhận</button>
+                </form>
+            </section>
+        </div>
+    </div>
+}

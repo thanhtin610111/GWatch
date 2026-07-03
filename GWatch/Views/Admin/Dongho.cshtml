@@ -1,0 +1,110 @@
+﻿@using GWatch.Models;
+@using PagedList.Mvc;
+@model PagedList.PagedList<GWatch.Models.DONGHO>
+@helper Truncate(string input, int length)
+{   if (input == null)
+{
+        string result = input?.ToUpper() ?? "";
+
+}
+else if (input.Length < length)
+{
+        @input
+    }
+    else
+    {
+        @input.Substring(0, length)<text> ...</text>
+    }
+}
+@{
+    ViewBag.Title = "Dongho";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2> Quản lý thông tin đồng hồ </h2>
+<div class="table-responsive">
+    <p>
+        @Html.ActionLink("Thêm mới", "themmoiDongho")
+    </p>
+    <table class="table">
+        <tr>
+            <th style="width:200px">Tên đồng hồ</th>
+            <th style="width:100px">Giá bán</th>
+            <th style="width:200px">Tên thương hiệu</th>
+            <th style="width:200px">theo mẫu</th>
+            <th style="width:200px">loại máy</th>
+            <th style="width:200px">Chất liệu dây</th>
+            <th style="width:200px">độ dày</th>
+            <th style="width:200px">Bộ máy </th>
+            <th style="width:200px">Xuất xứ</th>
+            <th style="width:200px">Kháng nước</th>
+            <th style="width:200px">Chất liệu kính</th>
+            <th style="width:200px">Size Mặt</th>
+            <th style="width:400px">Hình ảnh</th>
+            <th style="width:300px">Mô tả</th>
+            <th style="width:200px">Số Lượng Tồn</th>
+        </tr>
+
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TenDongHo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.GiaBan)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NHANHANG.TenNH)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ChuDe.TenChuDe)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.LoaiMay)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ChatLieuDay)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DoDay)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.BoMay)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.XuatXu)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.KhangNuoc)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ChatLieuKinh)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SizeMat)
+                </td>
+                <td>
+                    <img style="width: 100px;height:100px" src="@Url.Content("~/images/" + item.AnhBia)" />
+                </td>
+                <td>
+                   
+                    @Html.DisplayFor(modelItem => item.MoTa)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SoLuongTon)
+                </td>
+                <td>
+                    @Html.ActionLink("Sửa", "Suadongho", new { id = item.MaDongHo })
+                    @Html.ActionLink("Xóa", "Xoadongho", new { id = item.MaDongHo })
+                </td>
+            </tr>
+        }
+
+    </table>
+    Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount
+    <div>
+        @Html.PagedListPager(Model, page => Url.Action("Dongho", new { page = page }))
+    </div>
+</div>

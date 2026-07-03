@@ -1,0 +1,112 @@
+﻿@using GWatch.Models
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/Details.cshtml";
+}
+
+
+@model IEnumerable<DongHoViewModel>
+
+@foreach (var item in Model)
+{
+
+    <div style="display:flex">
+
+        <div id="carouselExample" class="carousel slide" style="width: 350px; height: 350px ">
+            <div class="carousel-inner" style="width: 350px; height: 350px ">
+                <div class="carousel-item active" style="width: 350px; height: 350px ">
+                    <img src="@Url.Content("~/images/" + item.DongHo.AnhBia)" class="d-block w-100" alt="Hình ảnh đồng hồ" style="width: 350px; height: 350px " />
+                </div>
+                @foreach (var hinhAnh in item.HinhAnh)
+                {
+                    <div class="carousel-item" style="width: 350px; height: 350px ">
+                        <img class="d-block w-100" src="@Url.Content("~/images/" + hinhAnh.TenHinhAnh)" alt="Hình ảnh đồng hồ" style="width: 350px; height: 350px " />
+                    </div>
+                }
+            </div>
+            <button class="carousel-control-prev" style="width:70px;height:105px;margin-top:125px;" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" style="background-color: gray" aria-hidden="true"></span>
+                <span class="visually-hidden" style="background-color: gray"></span>
+            </button>
+            <button class="carousel-control-next" style="width:70px; height:105px; margin-top:125px" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon " style="background-color: gray" aria-hidden="true"></span>
+                <span class="visually-hidden" style="background-color: gray"></span>
+            </button>
+        </div>
+        <div style="margin-left:40px;border:0px solid black">
+            <p style="margin-top: 10px; margin-bottom: 10px">
+                <b style="font-size: 30px; font-family:Arial ">Đồng Hồ @item.DongHo.TenDongHo</b>
+            </p>
+            <p style="margin-top: 10px; margin-bottom:10px">
+                <b style="font-size: 24px; color: red; font-family: Helvetica Neue "> @string.Format("{0:0,0}", @item.DongHo.GiaBan)&#8363</b>
+            </p>
+            <p style="font-size: 15px; color: red; font-family: Arial">
+                Giá có thể lên xuống tùy thời điểm, liên hệ để có giá tốt nhất
+            </p>
+            <p style="font-size: 15px; font-family: Arial">
+                Thương hiệu: <b> @item.DongHo.NHANHANG.TenNH</b> - Xuất xứ: <b>@item.DongHo.XuatXu </b>
+            </p>
+            <div style="margin-top: 10px; margin-bottom: 10px">
+
+                    <a href="@Url.Action("ThemGiohang", "Giohang", new {@iMaDongHo=item.DongHo.MaDongHo,@strURL=Request.Url.ToString()})"
+                     class="btn btn-dark" style="width:150px;font-family: Arial"  >Đặt hàng</a>
+                
+            </div>
+            <p style="margin-top: 8px; margin-bottom:2px">
+                <b style="font-size: 18px; font-family: Arial">
+                    Thông số sản phẩm - @item.DongHo.TenDongHo
+                </b>
+            </p>
+            <table style="width:600px;font-size: 15px; font-family: Arial">
+                <tr style="height:45px;width:250px">
+                    <th>Thương Hiệu: @item.DongHo.NHANHANG.TenNH </th>
+                    <th>Đối tượng: @item.DongHo.DoiTuong</th>
+
+                </tr>
+                <tr style="height:45px;width:250px;background-color:#FEEEED" ">
+                    <td>Xuất xứ: @item.DongHo.XuatXu</td>
+                    <td>Kháng nước: @item.DongHo.KhangNuoc</td>
+
+                </tr>
+                <tr style="height:45px;width:250px;">
+                    <th>Loại máy: @item.DongHo.LoaiMay</th>
+                    <th>Chất liệu dây: @item.DongHo.ChatLieuDay</th>
+                </tr>
+                <tr style="height:45px;width:250px;background-color:#FEEEED" ">
+                    <td>Chất liệu kính: @item.DongHo.ChatLieuKinh </td>
+                    <td>Size mặt: @item.DongHo.SizeMat </td>
+                </tr>
+                <tr style="height:45px;width:250px">
+                    <th>Độ dày: @item.DongHo.DoDay</th>
+                    <td><b>Bộ máy: @item.DongHo.BoMay</b></td>
+                </tr>
+
+            </table>
+
+            <div style="margin-top: 5px; margin-bottom: 35px; font-size: 15px; font-family: Arial">
+                @item.DongHo.MoTa
+            </div>
+            <div style="border: 1px solid black;margin-top:65px; margin-bottom: 15px">
+                <table style="width:600px;font-size: 15px; font-family: Arial">
+                    <tr style="height:45px;width:250px;background-color:black">
+                        <td style="color:white;text-align:center" colspan="4"> <b>CAM KẾT CỦA CỬA HÀNG GWATCH</b> </td>
+                    </tr>
+                    <tr style="height: 65px; width: 250px ">
+                        <td style="width:35px"><img src="~/images/reverseicon.png" style="width:28px;height:23px" /></td>
+                        <td ;"><span class="title"><b>Bảo hành 5 năm toàn quốc, thay pin free trọn đời</b></span></td>
+                        <td style="width:33px"><img src="~/images/cameraicon.png" style="width:25px;height:25px" /></td>
+                        <td><p><b>Sẵn hàng - quay chụp hình thực tế gửi khách xem</b></p></td>
+
+                    </tr>
+                    <tr style="height: 65px; width: 250px ">
+                        <td style="width:35px"><img src="~/images/shieldicon.png" style="width:25px;height:25px" /></td>
+                        <th><p>Không bán hàng fake, chỉ bán hàng chính hãng</p></th>
+                        <td style="width:35px"><img src="~/images/deliveryicon.png" style="width:25px;height:25px" /></td>
+                        <th><p>Freeship toàn quốc, thanh toán khi nhận hàng</p></th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+}

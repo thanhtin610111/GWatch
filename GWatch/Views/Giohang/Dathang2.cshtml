@@ -1,0 +1,100 @@
+﻿@using GWatch.Models
+@model List<Giohang>
+@{
+    ViewBag.Title = "Dathang";
+    Layout = "~/Views/Shared/LayoutGioHang.cshtml";
+}
+
+<div class="container-fluid pt-5">
+    <div class="row px-xl-5">
+        <div class="col-lg-8 table-responsive mb-5">
+            <h2>Đơn hàng của bạn</h2>
+            <table class="table table-bordered text-center mb-0">
+                <thead class="bg-secondary text-dark">
+                    <tr>
+                        <th>Sản Phẩm</th>
+                        <th>Giá tiền</th>
+                        <th>Số lượng</th>
+                        <th>Tổng</th>
+
+
+                    </tr>
+                </thead>
+                <tbody class="align-middle">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="align-middle">
+                                <img src="@Url.Content("~/images/" + item.iAnhbia)" style="width:60px; height:60px" /> @item.iTenDongHo
+                            </td>
+                            <td class="align-middle">@String.Format("{0:0,0}", item.iDonggia)</td>
+
+                            <td class="align-middle">
+                                <div class="input-group quantity mx-auto" style="width: 100px;">
+
+                                    <input name="txtSoluong" type="text" class="form-control form-control-sm bg-secondary text-center" value="@item.iSoluong">
+
+                                </div>
+                            </td>
+
+                            <td class="align-middle">@String.Format("{0:0,0}", item.iThanhTien)</td>
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="col-lg-4">
+            @{
+                Customer ct = (Customer)Session["Customer"];
+            }
+            <div class="card border-secondary mb-5">
+                <div class="card-header bg-secondary border-0">
+                    <h4 class="font-weight-semi-bold m-0">Thông tin cá nhân</h4>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3 pt-1">
+                        <h6 class="font-weight-medium">Họ Tên</h6>
+                        <h6 class="font-weight-medium">@ct.Hoten</h6>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 pt-1">
+                        <h6 class="font-weight-medium">Địa Chỉ</h6>
+                        <h6 class="font-weight-medium">@ct.Diachi</h6>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 pt-1">
+                        <h6 class="font-weight-medium">Số Điện Thoại</h6>
+                        <h6 class="font-weight-medium">@ct.Dienthoai</h6>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 pt-1">
+                        <h6 class="font-weight-medium">Ngày đặt hàng</h6>
+                        <h6 class="font-weight-medium">@DateTime.Now.ToShortDateString()</h6>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 pt-1">
+                        <h6 class="font-weight-medium">Ngày giao Hàng</h6>
+                        <h6 class="font-weight-medium">@DateTime.Now.AddDays(+3)</h6>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 pt-1">
+                        <h6 class="font-weight-medium">Số lượng đơn hàng</h6>
+                        <h6 class="font-weight-medium">@ViewBag.TongSoLuong</h6>
+                    </div>
+                </div>
+                <div class="card-footer border-secondary bg-transparent">
+                    <div class="d-flex justify-content-between mt-2">
+                        <h5 class="font-weight-bold">Tổng </h5>
+                        <h5 class="font-weight-bold">@String.Format("{0:0,0}", ViewBag.Tongtien)</h5>
+                    </div>
+
+                
+                        @Html.ActionLink("Thanh Toán", "Xacnhandonhang", "Giohang", new { style = "color:black;size:30px", @class = "btn btn-block btn-primary my-3 py-3" })
+                
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+

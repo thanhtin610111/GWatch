@@ -1,0 +1,49 @@
+﻿
+@{
+    ViewBag.Title = "DoiMatKhau";
+    Layout = "~/Views/Shared/_Layout_Login&Sign_in.cshtml";
+}
+
+<h2 style="color:black; padding-top:35px;margin-bottom:50px">Đổi Mật Khẩu</h2>
+<h4 style="color: red">@ViewBag.ThongBao</h4>
+
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        <div class="main-sign-and-login">
+            <div class="main-sign-and-login">
+                <section class="sign">
+                    <form action="#" class="form">
+
+                        <div class="input-box">
+                            <label class="lbl">Tên đăng nhập:</label>
+                            <input type="text" class="txt" name="TenDN" style="background-color: #1f2029; color: #c3c2c9;" planceholder="" />
+                            <b style="color:#c3c2c9">@ViewData["Loi1"]</b>
+                        </div>
+
+                        <div class="input-box">
+                            <label class="lbl">Mật khẩu cũ:</label>
+                            <input type="password" class="txt" name="Matkhau" style="background-color: #1f2029; color: #c3c2c9;" planceholder="" />
+                            <b style="color:#c3c2c9">@ViewData["Loi2"]</b>
+                        </div>
+
+                        <div class="input-box">
+                            <label class="lbl">Mật Khẩu mới:</label>
+                            <input type="password" class="txt" name="Matkhaumoi" style="background-color: #1f2029; color: #c3c2c9;" planceholder="" />
+                            <b style="color:#c3c2c9">@ViewData["Loi3"]</b>
+                        </div>
+                                <input type="submit" value="Đổi mật khẩu" />
+                                <button class="btnxn">
+                                    @Html.ActionLink("Quay Lại Trang Chủ", "Index", "GWatch")
+                                </button>
+                         
+                       
+                    </form>
+
+                </section>
+        </div>
+        </div>
+    }
+    
+
+

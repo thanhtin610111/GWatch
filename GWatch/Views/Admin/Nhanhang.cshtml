@@ -1,0 +1,63 @@
+﻿@using GWatch.Models;
+@using PagedList.Mvc;
+@model PagedList.PagedList<GWatch.Models.NHANHANG>
+@helper Truncate(string input, int length)
+{
+    if (input.Length < length)
+    {
+        @input
+    }
+    else
+    {
+        @input.Substring(0, length)<text> ...</text>
+    }
+}
+@{
+    ViewBag.Title = "Nhanhang";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2> Quản lý thông tin nhãn hàng </h2>
+<div class="table-responsive">
+    <p>
+        @Html.ActionLink("Thêm mới", "ThemmoiNhanhang")
+    </p>
+    <table class="table">
+        <tr>
+            <th style="width:200px">Tên nhãn hàng</th>
+            <th style="width:200px">Mã nhãn hàng</th>
+            <th style="width:100px">Địa chỉ</th>
+            <th style="width:200px">Điện thoại</th>
+        
+
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TenNH)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MaNH)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DiaChi)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DienThoai)
+                </td>
+             
+                <td>
+                    @Html.ActionLink("Sửa", "Suanhanhang", new { id = item.MaNH })
+                    @Html.ActionLink("Xóa", "Xoanhanhang", new { id = item.MaNH })
+                </td>
+            </tr>
+        }
+
+    </table>
+    Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber) / @Model.PageCount
+    <div>
+        @Html.PagedListPager(Model, page => Url.Action("Nhanhang", new { page = page }))
+    </div>
+</div>

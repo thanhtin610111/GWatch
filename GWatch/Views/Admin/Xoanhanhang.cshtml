@@ -1,0 +1,50 @@
+﻿@model GWatch.Models.NHANHANG
+
+@{
+    ViewBag.Title = "Xoanhanhang";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Xóa nhãn hàng</h2>
+
+<h3>Bạn có muôn xóa sản phẩm hay không</h3>
+<div>
+    <h4>Nhãn hàng</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Tên nhãn hàng:
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.TenNH)
+        </dd>
+        <dt>
+            Mã nhãn hàng:
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MaNH)
+        </dd>
+        <dt>
+            Địa chỉ:
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.DiaChi)
+        </dd>
+        <dt>
+            Điện thoại:
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.DienThoai)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Xóa" class="btn btn-default" /> |
+            @Html.ActionLink("Trở về", "Nhanhang")
+        </div>
+    }
+</div>

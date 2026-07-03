@@ -1,0 +1,143 @@
+﻿@model GWatch.Models.DONGHO
+
+@{
+    ViewBag.Title = "Xoadongho";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Xóa đồng hồ</h2>
+
+<h3>Bạn có muôn xóa sản phẩm hay không</h3>
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Tên sách
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TenDongHo)
+        </dd>
+
+        <dt>
+            Giá bán
+        </dt>
+
+        <dd>
+            @String.Format("{0:0,0}", Model.GiaBan) VND
+        </dd>
+
+        <dt>
+            Chủ đề
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ChuDe.TenChuDe)
+        </dd>
+
+        <dt>
+            Nhà xuất bản
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANHANG.TenNH)
+        </dd>
+
+        <dt>
+            Đối tượng
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DoiTuong)
+        </dd>
+
+        <dt>
+            Loại máy
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LoaiMay)
+        </dd>
+
+        <dt>
+            Chất liệu dây
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ChatLieuDay)
+        </dd>
+
+        <dt>
+            Độ dày
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DoDay)
+        </dd>
+
+        <dt>
+            Bộ máy
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BoMay)
+        </dd>
+
+        <dt>
+            Xuất sứ
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.XuatXu)
+        </dd>
+
+        <dt>
+            Kháng nước
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KhangNuoc)
+        </dd>
+
+        <dt>
+            Chất liệu kính
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ChatLieuKinh)
+        </dd>
+
+        <dt>
+            Size mặt
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SizeMat)
+        </dd>
+
+        <dt>
+            Ảnh bìa
+        </dt>
+
+        <dd>
+            <img src="@Url.Content("~/images/" +Model.AnhBia)" Style="width:100px" />
+        </dd>
+
+        <dt>
+            Mô tả
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MoTa)
+        </dd>
+
+    </dl>    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Xóa Đồng hồ" class="btn btn-default" /> |
+            @Html.ActionLink("Trở về", "Dongho")
+        </div>
+    }
+</div>

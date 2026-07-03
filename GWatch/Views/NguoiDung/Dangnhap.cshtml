@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Dangnhap";
+    Layout = "~/Views/Shared/_Layout_Login&Sign_in.cshtml";
+}
+<h3 style="color:blue"> @ViewBag.ThongBao</h3>
+@using (Html.BeginForm())
+{
+    <div class="main-sign-and-login">
+        <div class="main-sign-and-login">
+            <section class="sign">
+                <header>Đăng nhập</header>
+                <form action="#" class="form">
+                    <div class="input-box">
+                        <label class="lbl">Tên Đăng nhập</label>
+                        <input type="text" class="txt" name="TenDN" style="background-color: #1f2029; color: #c3c2c9;"  planceholder="" />
+                        <b style="color: red">@ViewData["Loi6"]</b>
+                    </div>
+                    <div class="input-box">
+                        <label class="lbl">Mật khẩu</label>
+                        <input type="password" class="txt" name="Matkhau" style="background-color: #1f2029; color: #c3c2c9;"  planceholder="" />
+                        <b style="color: red">@ViewData["Loi7"]</b>
+                    </div>
+                        <button type="submit" class="btnxn">
+                              Xác nhận
+                        </button>
+               
+                </form>
+            </section>
+        </div>
+    </div>
+}
